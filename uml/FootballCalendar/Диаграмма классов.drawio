@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" agent="draw.io" version="24.0.0">
+  <diagram name="Диаграмма классов" id="fc-class-diagram">
+    <mxGraphModel dx="1580" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_qmw" value="&lt;b&gt;Qt::QMainWindow&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F4F8;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="310" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c_qmw_o" value="# closeEvent(e: QCloseEvent*)&amp;lt;br&amp;gt;+ show(): void&amp;lt;br&amp;gt;+ statusBar(): QStatusBar*" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_qmw">
+          <mxGeometry y="32" width="310" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c_icache" value="«interface»&amp;lt;br&amp;gt;&lt;b&gt;ICacheRepository&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F4F8;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="410" y="30" width="360" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c_icache_o" value="+ openAndVerify(): bool&amp;lt;br&amp;gt;+ rebuildSchema(): bool&amp;lt;br&amp;gt;+ getMatches(f: MatchFilter): vector&amp;lt;MatchDto&amp;gt;&amp;lt;br&amp;gt;+ saveMatchesTx(m: vector&amp;lt;MatchDto&amp;gt;): bool&amp;lt;br&amp;gt;+ getFavorites(): vector&amp;lt;TeamDto&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_icache">
+          <mxGeometry y="44" width="360" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c_iapi" value="«interface»&amp;lt;br&amp;gt;&lt;b&gt;IFootballApiClient&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F4F8;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="30" width="360" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="c_iapi_o" value="+ fetchCompetitions(token: string): ApiResponse&amp;lt;br&amp;gt;+ fetchMatches(code: string, from: Date, to: Date): ApiResponse&amp;lt;br&amp;gt;+ fetchStandings(code: string): ApiResponse" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_iapi">
+          <mxGeometry y="44" width="360" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c_inotif" value="«interface»&amp;lt;br&amp;gt;&lt;b&gt;INotificationService&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F4F8;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="30" width="300" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c_inotif_o" value="+ showReminder(m: MatchDto, min: int): void&amp;lt;br&amp;gt;+ updateLiveMenu(today: vector&amp;lt;MatchDto&amp;gt;): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_inotif">
+          <mxGeometry y="44" width="300" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mw" value="&lt;b&gt;MainWindow&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="310" height="206" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mw_a" value="- m_filter: MatchFilter&amp;lt;br&amp;gt;- m_statusLabel: QLabel*&amp;lt;br&amp;gt;- m_conflictBanner: QFrame*" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_mw">
+          <mxGeometry y="32" width="310" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mw_s" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c_mw">
+          <mxGeometry y="98" width="310" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mw_o" value="+ «create» MainWindow(ctrl: CalendarController*)&amp;lt;br&amp;gt;+ renderSchedule(rows: vector&amp;lt;MatchDto&amp;gt;): void&amp;lt;br&amp;gt;+ showOfflineBanner(lastSync: DateTime): void&amp;lt;br&amp;gt;+ showConflictWarning(ids: vector&amp;lt;int&amp;gt;): void&amp;lt;br&amp;gt;# closeEvent(e: QCloseEvent*)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_mw">
+          <mxGeometry y="98" width="310" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ctrl" value="&lt;b&gt;CalendarController&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="410" y="270" width="360" height="206" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ctrl_a" value="- m_state: SyncState&amp;lt;br&amp;gt;- m_retryCount: int&amp;lt;br&amp;gt;- m_syncTimer: QTimer*" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_ctrl">
+          <mxGeometry y="32" width="360" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ctrl_s" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c_ctrl">
+          <mxGeometry y="98" width="360" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ctrl_o" value="+ «create» CalendarController(repo, api, cfg, log)&amp;lt;br&amp;gt;+ onAppStartup(): void&amp;lt;br&amp;gt;+ requestSync(manual: bool): void&amp;lt;br&amp;gt;+ applyFilter(f: MatchFilter): void&amp;lt;br&amp;gt;- handleApiError(code: int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_ctrl">
+          <mxGeometry y="98" width="360" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c_conf" value="&lt;b&gt;ConflictDetector&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="850" y="270" width="320" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c_conf_a" value="- m_windowMin: int = 120" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_conf">
+          <mxGeometry y="32" width="320" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_conf_s" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c_conf">
+          <mxGeometry y="64" width="320" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_conf_o" value="+ findOverlaps(fav: vector&amp;lt;MatchDto&amp;gt;): vector&amp;lt;ConflictPair&amp;gt;&amp;lt;br&amp;gt;- intervalsOverlap(a: MatchDto, b: MatchDto): bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_conf">
+          <mxGeometry y="64" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cfg" value="&lt;b&gt;SettingsManager&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="270" width="310" height="206" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cfg_a" value="- m_iniPath: string&amp;lt;br&amp;gt;- m_apiToken: string&amp;lt;br&amp;gt;- m_timezone: string&amp;lt;br&amp;gt;- m_locale: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_cfg">
+          <mxGeometry y="32" width="310" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cfg_s" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c_cfg">
+          <mxGeometry y="116" width="310" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cfg_o" value="+ loadProfile(): bool&amp;lt;br&amp;gt;+ saveProfile(): bool&amp;lt;br&amp;gt;+ apiToken(): string {final}&amp;lt;br&amp;gt;+ maskedToken(): string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_cfg">
+          <mxGeometry y="116" width="310" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c_log" value="&lt;b&gt;Logger&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="610" width="310" height="206" as="geometry" />
+        </mxCell>
+        <mxCell id="c_log_a" value="- m_logDir: string&amp;lt;br&amp;gt;- m_maxFileBytes: int = 5242880&amp;lt;br&amp;gt;- m_maxFiles: int = 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_log">
+          <mxGeometry y="32" width="310" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c_log_s" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c_log">
+          <mxGeometry y="98" width="310" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_log_o" value="+ info(msg: string): void&amp;lt;br&amp;gt;+ warn(msg: string): void&amp;lt;br&amp;gt;+ error(msg: string): void&amp;lt;br&amp;gt;- rotateIfNeeded(): void&amp;lt;br&amp;gt;- maskSecrets(raw: string): string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_log">
+          <mxGeometry y="98" width="310" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sql" value="&lt;b&gt;SqliteCacheRepository&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="410" y="610" width="360" height="206" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sql_a" value="- m_dbPath: string&amp;lt;br&amp;gt;- m_conn: QSqlDatabase" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_sql">
+          <mxGeometry y="32" width="360" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sql_s" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c_sql">
+          <mxGeometry y="80" width="360" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sql_o" value="+ «create» SqliteCacheRepository(path: string)&amp;lt;br&amp;gt;+ openAndVerify(): bool&amp;lt;br&amp;gt;+ rebuildSchema(): bool&amp;lt;br&amp;gt;+ getMatches(f: MatchFilter): vector&amp;lt;MatchDto&amp;gt;&amp;lt;br&amp;gt;+ saveMatchesTx(m: vector&amp;lt;MatchDto&amp;gt;): bool&amp;lt;br&amp;gt;+ getFavorites(): vector&amp;lt;TeamDto&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_sql">
+          <mxGeometry y="80" width="360" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="c_api" value="&lt;b&gt;FootballDataApiClient&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="610" width="360" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="c_api_a" value="- m_baseUrl: string&amp;lt;br&amp;gt;- m_net: QNetworkAccessManager*" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_api">
+          <mxGeometry y="32" width="360" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c_api_s" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c_api">
+          <mxGeometry y="80" width="360" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_api_o" value="+ «create» FootballDataApiClient(lim: RateLimiter*)&amp;lt;br&amp;gt;+ fetchCompetitions(token: string): ApiResponse&amp;lt;br&amp;gt;+ fetchMatches(code: string, from: Date, to: Date): ApiResponse&amp;lt;br&amp;gt;+ fetchStandings(code: string): ApiResponse&amp;lt;br&amp;gt;- parseJsonUtc(raw: QByteArray): vector&amp;lt;MatchDto&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_api">
+          <mxGeometry y="80" width="360" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rl" value="&lt;b&gt;RateLimiter&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="850" y="855" width="320" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rl_a" value="- m_limitPerMin: int = 10&amp;lt;br&amp;gt;- m_windowSec: int = 60&amp;lt;br&amp;gt;- m_timestamps: deque&amp;lt;int64&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_rl">
+          <mxGeometry y="32" width="320" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rl_s" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c_rl">
+          <mxGeometry y="98" width="320" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rl_o" value="+ acquireSlot(): bool&amp;lt;br&amp;gt;+ retryAfterSec(): int&amp;lt;br&amp;gt;+ pauseUntilReset(sec: int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_rl">
+          <mxGeometry y="98" width="320" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tray" value="&lt;b&gt;TrayNotifier&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="610" width="300" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tray_a" value="- m_trayIcon: QSystemTrayIcon*&amp;lt;br&amp;gt;- m_liveMenu: QMenu*" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_tray">
+          <mxGeometry y="32" width="300" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tray_s" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c_tray">
+          <mxGeometry y="80" width="300" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tray_o" value="+ «create» TrayNotifier(parent: QObject*)&amp;lt;br&amp;gt;+ showReminder(m: MatchDto, min: int): void&amp;lt;br&amp;gt;+ updateLiveMenu(today: vector&amp;lt;MatchDto&amp;gt;): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;fontFamily=Arial;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="c_tray">
+          <mxGeometry y="80" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=block;endFill=0;endSize=10;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_mw" target="c_qmw">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;endFill=0;endSize=10;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_sql" target="c_icache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="610" />
+              <mxPoint x="385" y="182" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=block;endFill=0;endSize=10;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_api" target="c_iapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1212" y="640" />
+              <mxPoint x="1212" y="156" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;endFill=0;endSize=10;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_tray" target="c_inotif">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1562" y="645" />
+              <mxPoint x="1562" y="138" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=open;endFill=0;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_mw" target="c_ctrl">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=open;endFill=0;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_ctrl" target="c_icache">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=open;endFill=0;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_ctrl" target="c_iapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="218" />
+              <mxPoint x="1010" y="218" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=open;endFill=0;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_ctrl" target="c_inotif">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="198" />
+              <mxPoint x="1390" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="startArrow=diamondThin;startFill=1;startSize=12;endArrow=open;endFill=0;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_ctrl" target="c_conf">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="startArrow=diamondThin;startFill=1;startSize=12;endArrow=open;endFill=0;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c_api" target="c_rl">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="«use»" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Arial;fontSize=11;" edge="1" parent="1" source="c_ctrl" target="c_cfg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="415" />
+              <mxPoint x="810" y="515" />
+              <mxPoint x="1385" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="«use»" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Arial;fontSize=11;" edge="1" parent="1" source="c_ctrl" target="c_log">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="545" />
+              <mxPoint x="195" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="«use»" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Arial;fontSize=11;" edge="1" parent="1" source="c_mw" target="c_cfg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="570" />
+              <mxPoint x="1465" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

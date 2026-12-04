@@ -73,5 +73,5 @@ informed: Внук О. М. (Руководитель / Преподавател�
 ## Дополнительная информация
 
 * Связанные файлы UML: [glossary.md](../../uml/FootballCalendar/glossary.md), [supplementary-specification.md](../../uml/FootballCalendar/supplementary-specification.md), [use-cases.md](../../uml/FootballCalendar/use-cases.md).
-* Связанные представления SDD: `DV-07`, `DV-08`, `DV-09`, `DV-10` ([sdd.md](../../sdd/FootballCalendar/sdd.md)).
-* Связанные решения: `ADR-0001`…`ADR-0005`.
+* Связанные представления SDD: `DV-07`, `DV-08`, `DV-09`, `DV-10` ([sdd.md](../../sdd/FootballCalendar/sdd.md)), дополненные статическими моделями `DV-11`–`DV-13`.
+* Связанные решения: `ADR-0001`…`ADR-0005`, [ADR-0007](0007-uml-static-structure-models.md).
