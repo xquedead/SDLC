@@ -2,13 +2,13 @@
 
 Для «Футбольный календарь» (FootballCalendar) — информационная система просмотра расписания и статистики футбольных матчей
 
-Версия 0.4
+Версия 0.5
 
 Подготовил Коньков Я. А., гр. 434701
 
 БГУИР, кафедра ЭВМ
 
-2026-11-29
+2026-12-04
 
 ## Оглавление
 
@@ -36,6 +36,7 @@
 | Коньков Я. А. | 2026-11-22 | Обновление приоритетов и упрощения по итогам 1-го раунда переговоров с Заказчиком (план v2) | 0.2 |
 | Коньков Я. А. | 2026-11-22 | Исключение `SYS-F-08`, добавление `SYS-F-13` (модуль `reports` и LIVE-меню трея), `ADR-0005` и план v3 с `junior`-разработчиком | 0.3 |
 | Коньков Я. А. | 2026-11-29 | ЛР № 5: добавлены модели динамического поведения UML (`DV-07`…`DV-10`), глоссарий, доп. спецификации FURPS+, потоки событий (`uml/FootballCalendar/`), `ADR-0006` и журнал хода реализации `progress.md` | 0.4 |
+| Коньков Я. А. | 2026-12-04 | ЛР № 6: добавлены модели статической структуры UML (`DV-11` классы, `DV-12` компоненты, `DV-13` развёртывание), `ADR-0007` и отчёт Итерации 2 в `progress.md` | 0.5 |
 
 ---
 
@@ -78,18 +79,18 @@
 | Переписка с Заказчиком [sdd/FootballCalendar/correspondence.md](correspondence.md) | 0.3 | Справочный |
 | IEEE Std 1016-2009 — Software Design Descriptions | 2009 | Нормативный |
 | ISO/IEC/IEEE 42010:2011 — Architecture Description | 2011 | Нормативный |
-| Протоколы решений [ADR-0001](../../adr/FootballCalendar/0001-mvc-and-api-abstraction.md) … [ADR-0006](../../adr/FootballCalendar/0006-uml-behavior-models-drawio.md) | 1.0 | Нормативный |
+| Протоколы решений [ADR-0001](../../adr/FootballCalendar/0001-mvc-and-api-abstraction.md) … [ADR-0007](../../adr/FootballCalendar/0007-uml-static-structure-models.md) | 1.0 | Нормативный |
 | Глоссарий проекта [uml/FootballCalendar/glossary.md](../../uml/FootballCalendar/glossary.md) | 0.1 | Справочный |
 | Дополнительные спецификации FURPS+ [uml/FootballCalendar/supplementary-specification.md](../../uml/FootballCalendar/supplementary-specification.md) | 0.1 | Нормативный |
 | Модель вариантов использования и потоки событий [uml/FootballCalendar/use-cases.md](../../uml/FootballCalendar/use-cases.md) | 0.1 | Нормативный |
-| Журнал хода реализации по плану v3 [sdd/FootballCalendar/progress.md](progress.md) | 0.1 | Справочный |
+| Журнал хода реализации по плану v3 [sdd/FootballCalendar/progress.md](progress.md) | 0.2 | Справочный |
 | OMG Unified Modeling Language (UML) Specification | 2.5.1 | Нормативный |
 | Документация `football-data.org` API (`https://www.football-data.org/documentation/api`) | v4 | Нормативный |
 | RFC 5545 — iCalendar Core Object Specification | 2009 | Нормативный |
 
 ### 1.5 Обзор документа {#15-document-overview}
 
-Раздел 2 описывает задачи стейкхолдеров, выбранные точки зрения (*Viewpoints*) и каталог системных требований (`SYS-F-01`…`SYS-F-13`, `SYS-NF-01`…`SYS-NF-07`). Раздел 3 содержит десять проектных представлений: шесть архитектурных (`DV-01`…`DV-06`) и четыре поведенческих представления UML 2.5.1 (`DV-07`…`DV-10`). Раздел 4 фиксирует принятые архитектурные решения (`ADR-0001`…`ADR-0006`). Раздел 5 содержит полную матрицу трассируемости требований `SRS -> SYS -> UC -> DV -> ADR`.
+Раздел 2 описывает задачи стейкхолдеров, выбранные точки зрения (*Viewpoints*) и каталог системных требований (`SYS-F-01`…`SYS-F-13`, `SYS-NF-01`…`SYS-NF-07`). Раздел 3 содержит тринадцать проектных представлений: шесть архитектурных (`DV-01`…`DV-06`), четыре поведенческих (`DV-07`…`DV-10`) и три статических представления UML 2.5.1 (`DV-11`…`DV-13`). Раздел 4 фиксирует принятые архитектурные решения (`ADR-0001`…`ADR-0007`). Раздел 5 содержит полную матрицу трассируемости требований `SRS -> SYS -> UC -> DV -> ADR`.
 
 ---
 
@@ -107,9 +108,9 @@
 
 ### 2.2 Выбранные точки зрения {#22-selected-viewpoints}
 
-Из 15 точек зрения стандарта ISO/IEC/IEEE 42010 выбраны **11 активных** (сгруппированных в `DV-01`…`DV-10`, где `DV-07`…`DV-10` — модели динамического поведения на языке UML 2.5.1 в нотации ГОСТ / draw.io):
-- **Выбраны:** `Контекст` (`DV-01`, `DV-07` — диаграмма вариантов использования `UC-01`…`UC-14`), `Композиция`, `Структура` и `Зависимости` (`DV-02`), `Логическое представление`, `Интерфейс` и `Паттерны` (`DV-03`), `Информация` (`DV-04`), `Взаимодействие`, `Параллелизм` и `Динамика состояний` (`DV-05`, `DV-09` — диаграмма состояний, `DV-10` — диаграмма последовательности), `Алгоритм` (`DV-06`, `DV-08` — диаграмма активности ГОСТ 19.701-90), `Ресурсы` и `Развёртывание` (описаны в `DV-04` и `ADR-0004`: один процесс Windows x64, `windeployqt`, ОЗУ `<= 200 МБ`, логи `3 × 5 МБ`).
-- **Не применимо отдельно:** `Физическое представление` — приложение выполняется локально на одном ПК пользователя (`SRS 3.1.2`, `3.5.3`) без серверных узлов.
+Из 15 точек зрения стандарта ISO/IEC/IEEE 42010 выбраны **12 активных** (сгруппированных в `DV-01`…`DV-13`, где `DV-07`…`DV-10` — модели динамического поведения, а `DV-11`…`DV-13` — модели статической структуры на языке UML 2.5.1 в формате draw.io XML):
+- **Выбраны:** `Контекст` (`DV-01`, `DV-07` — диаграмма вариантов использования `UC-01`…`UC-14`), `Композиция`, `Структура` и `Зависимости` (`DV-02`, `DV-12` — диаграмма компонентов с портами и коннекторами «шар – гнездо»), `Логическое представление`, `Интерфейс` и `Паттерны` (`DV-03`, `DV-11` — диаграмма классов C++17 / Qt 6), `Информация` (`DV-04`), `Взаимодействие`, `Параллелизм` и `Динамика состояний` (`DV-05`, `DV-09` — диаграмма состояний, `DV-10` — диаграмма последовательности), `Алгоритм` (`DV-06`, `DV-08` — диаграмма активности ГОСТ 19.701-90), `Ресурсы` и `Развёртывание` (`DV-04`, `DV-13` — диаграмма развёртывания с узлом ПК пользователя Windows x64 и внешним узлом `football-data.org`, `ADR-0004`, `ADR-0007`).
+- **Не применимо отдельно:** выделенный сервер приложения — логика выполняется на одном ПК пользователя (`SRS 3.1.2`, `3.5.3`), а внешним сетевым узлом выступает только `football-data.org` (`DV-13`).
 
 ### 2.3 Системные требования {#23-system-requirements}
 
@@ -414,6 +415,54 @@
 
 ---
 
+### DV-11: Диаграмма классов подсистемы входа, синхронизации и кэша (UML Class)
+
+- **ID:** `DV-11`
+- **Title:** Статическая структура классов и интерфейсов C++17 / Qt 6
+- **Viewpoint:** Логическое представление (`Logical`), Интерфейс (`Interface`), Паттерны (`Patterns`)
+- **Требования SRS:** `C-1`, `C-3`, `C-4`, `REQ-INT-001`…`003`, `REQ-FUNC-001`, `011`…`014`, `REQ-REL-001`, `002`, `REQ-SEC-001`, `002`, `REQ-OBS-001`
+- **Решения:** `ADR-0001`…`ADR-0004`, `ADR-0007`
+- **Исходник / PDF:** [Диаграмма классов.drawio](../../uml/FootballCalendar/Диаграмма%20классов.drawio) / [Диаграмма классов.pdf](../../uml/FootballCalendar/Диаграмма%20классов.pdf)
+- **Representation:**
+
+![Диаграмма классов FootballCalendar](../../uml/FootballCalendar/images/class.png)
+
+Диаграмма описывает 13 классов и интерфейсов: библиотечный базовый класс `Qt::QMainWindow` и интерфейсы `ICacheRepository`, `IFootballApiClient`, `INotificationService` выделены голубым фоном (`#E8F4F8`), прикладные классы (`MainWindow`, `CalendarController`, `ConflictDetector`, `SettingsManager`, `Logger`, `SqliteCacheRepository`, `FootballDataApiClient`, `RateLimiter`, `TrayNotifier`) — белым. Отражены наследование, реализация интерфейсов, композиции `CalendarController ◆→ ConflictDetector` и `FootballDataApiClient ◆→ RateLimiter`, агрегации и зависимости `«use»` к `SettingsManager` и `Logger`.
+
+---
+
+### DV-12: Диаграмма компонентов (UML Component)
+
+- **ID:** `DV-12`
+- **Title:** Подсистемы, порты, делегирование и контракты «шар – гнездо»
+- **Viewpoint:** Композиция (`Composition`), Структура (`Structure`), Зависимости (`Dependency`)
+- **Требования SRS:** `C-1`…`C-5`, `REQ-FUNC-001`…`015`, `SRS 3.5.4`…`3.5.6`
+- **Решения:** `ADR-0001`…`ADR-0005`, `ADR-0007`
+- **Исходник / PDF:** [Диаграмма компонентов.drawio](../../uml/FootballCalendar/Диаграмма%20компонентов.drawio) / [Диаграмма компонентов.pdf](../../uml/FootballCalendar/Диаграмма%20компонентов.pdf)
+- **Representation:**
+
+![Диаграмма компонентов FootballCalendar](../../uml/FootballCalendar/images/component.png)
+
+Внутри системной рамки «Футбольный календарь» выделены 3 подсистемы (`Интерфейс и ОС`, `Прикладное ядро`, `Данные и сеть`) и 10 внутренних компонентов, соединённых через порты на границах, стрелки делегирования и сборочные коннекторы «шар – гнездо» (`ICalendarCtrl`, `INotificationService`, `ICacheRepository`, `IFootballApiClient`), а также внешние порты к `SQLite3` и `HTTPS API v4`.
+
+---
+
+### DV-13: Диаграмма развёртывания (UML Deployment)
+
+- **ID:** `DV-13`
+- **Title:** Физические узлы, артефакты дистрибутива Windows x64 и манифестация компонентов
+- **Viewpoint:** Развёртывание (`Deployment`), Ресурсы (`Resources`)
+- **Требования SRS:** `C-1`…`C-4`, `REQ-COMP-002`, `003`, `REQ-OBS-001`, `REQ-SEC-001`, `002`, `SRS 3.5.1`…`3.5.3`
+- **Решения:** `ADR-0002`, `ADR-0004`, `ADR-0005`, `ADR-0007`
+- **Исходник / PDF:** [Диаграмма развёртывания.drawio](../../uml/FootballCalendar/Диаграмма%20развёртывания.drawio) / [Диаграмма развёртывания.pdf](../../uml/FootballCalendar/Диаграмма%20развёртывания.pdf)
+- **Representation:**
+
+![Диаграмма развёртывания FootballCalendar](../../uml/FootballCalendar/images/deployment.png)
+
+Диаграмма фиксирует узел `«device» ПК пользователя (Windows 10/11 x64)` со средой `Qt 6 Runtime (windeployqt, LGPL v3) & WinAPI`, два артефакта (`FootballCalendar-1.0-win64.exe` и `%LOCALAPPDATA%\FootballCalendar\`) со вложенными папками `bin/`, `lib/qt6/`, `translations/`, `data/`, `logs/`, `exports/`, внешний узел `Сервер football-data.org` (канал `HTTPS / TLS`, `X-Auth-Token`) и штриховые связи `«manifest»` к пяти исполняемым компонентам.
+
+---
+
 ## 4. Решения {#4-decisions}
 
 - **ID:** `ADR-0001` — **Архитектура MVC и изоляция внешнего API за `IFootballApiClient`** ([файл](../../adr/FootballCalendar/0001-mvc-and-api-abstraction.md)). Выбрана слоистая архитектура MVC вместо *Smart UI* и QML; обеспечивает тестирование с mock-объектами и распределение задач с `junior`-разработчиком (`SRS 3.5.4`).
@@ -440,29 +489,33 @@
 
 ---
 
+- **ID:** `ADR-0007` — **Статические диаграммы UML в формате XML draw.io и их трассировка с SDD и ADR** ([файл](../../adr/FootballCalendar/0007-uml-static-structure-models.md)). Дополняет проектные представления диаграммами классов (`DV-11`), компонентов (`DV-12`) и развёртывания (`DV-13`).
+
+---
+
 ## 5. Приложения {#5-appendixes}
 
 ### Матрица трассируемости (`SRS -> Системные требования -> Прецеденты UML -> Представления SDD -> ADR`)
 
 | Требования SRS | Системное требование | Прецеденты UML | Представления SDD | Протоколы ADR |
 |----------------|----------------------|----------------|-------------------|---------------|
-| `C-1`, `C-4`, `REQ-PERF-001`, `REQ-REL-002`, `REQ-AVAIL-001` | `SYS-F-01`, `SYS-NF-01`, `SYS-NF-03`, `SYS-NF-04` | `UC-10`, `UC-14` | `DV-02`, `DV-04`, `DV-07`, `DV-08`, `DV-09`, `DV-10` | `ADR-0002`, `ADR-0006` |
-| `C-3`, `REQ-INT-002`, `REQ-FUNC-012`, `REQ-SEC-001`, `REQ-REL-001`, `REQ-PERF-002` | `SYS-F-02`, `SYS-NF-02`, `SYS-NF-03` | `UC-08`, `UC-12`, `UC-13` | `DV-01`, `DV-03`, `DV-05`, `DV-07`, `DV-08`, `DV-09`, `DV-10` | `ADR-0001`, `ADR-0003`, `ADR-0006` |
-| `REQ-INT-001`, `REQ-FUNC-001`, `REQ-FUNC-013`, `REQ-COMP-001` | `SYS-F-03`, `SYS-NF-04`, `SYS-NF-07` | `UC-01`, `UC-10` | `DV-01`, `DV-02`, `DV-03`, `DV-07`, `DV-10` | `ADR-0001`, `ADR-0006` |
-| `REQ-FUNC-014`, `REQ-SEC-002`, `REQ-SEC-003` | `SYS-F-04`, `SYS-NF-02` | `UC-06` | `DV-02`, `DV-07` | `ADR-0002`, `ADR-0006` |
-| `REQ-FUNC-002`, `REQ-FUNC-003` | `SYS-F-05` | `UC-01`, `UC-10` | `DV-02`, `DV-04`, `DV-07` | `ADR-0002`, `ADR-0006` |
-| `REQ-FUNC-004` | `SYS-F-06` | `UC-09` (`extend` `UC-01`) | `DV-02`, `DV-03`, `DV-07` | `ADR-0001`, `ADR-0006` |
-| `REQ-FUNC-005`, `REQ-FUNC-006` | `SYS-F-07` | `UC-02`, `UC-10` | `DV-02`, `DV-04`, `DV-07` | `ADR-0002`, `ADR-0006` |
+| `C-1`, `C-4`, `REQ-PERF-001`, `REQ-REL-002`, `REQ-AVAIL-001` | `SYS-F-01`, `SYS-NF-01`, `SYS-NF-03`, `SYS-NF-04` | `UC-10`, `UC-14` | `DV-02`, `DV-04`, `DV-07`–`DV-13` | `ADR-0002`, `ADR-0006`, `ADR-0007` |
+| `C-3`, `REQ-INT-002`, `REQ-FUNC-012`, `REQ-SEC-001`, `REQ-REL-001`, `REQ-PERF-002` | `SYS-F-02`, `SYS-NF-02`, `SYS-NF-03` | `UC-08`, `UC-12`, `UC-13` | `DV-01`, `DV-03`, `DV-05`, `DV-07`–`DV-13` | `ADR-0001`, `ADR-0003`, `ADR-0006`, `ADR-0007` |
+| `REQ-INT-001`, `REQ-FUNC-001`, `REQ-FUNC-013`, `REQ-COMP-001` | `SYS-F-03`, `SYS-NF-04`, `SYS-NF-07` | `UC-01`, `UC-10` | `DV-01`, `DV-02`, `DV-03`, `DV-07`, `DV-10`–`DV-13` | `ADR-0001`, `ADR-0006`, `ADR-0007` |
+| `REQ-FUNC-014`, `REQ-SEC-002`, `REQ-SEC-003` | `SYS-F-04`, `SYS-NF-02` | `UC-06` | `DV-02`, `DV-07`, `DV-11`–`DV-13` | `ADR-0002`, `ADR-0006`, `ADR-0007` |
+| `REQ-FUNC-002`, `REQ-FUNC-003` | `SYS-F-05` | `UC-01`, `UC-10` | `DV-02`, `DV-04`, `DV-07`, `DV-11`, `DV-12` | `ADR-0002`, `ADR-0006`, `ADR-0007` |
+| `REQ-FUNC-004` | `SYS-F-06` | `UC-09` (`extend` `UC-01`) | `DV-02`, `DV-03`, `DV-07`, `DV-12` | `ADR-0001`, `ADR-0006`, `ADR-0007` |
+| `REQ-FUNC-005`, `REQ-FUNC-006` | `SYS-F-07` | `UC-02`, `UC-10` | `DV-02`, `DV-04`, `DV-07`, `DV-11`, `DV-12` | `ADR-0002`, `ADR-0006`, `ADR-0007` |
 | `REQ-FUNC-007` *(отложено в SRS v0.2)* | `SYS-F-08` *(отложено)* | *не входит в 1.0* | — | — |
-| `REQ-FUNC-008` | `SYS-F-09` | `UC-05` | `DV-02`, `DV-04`, `DV-07` | `ADR-0002`, `ADR-0006` |
-| `REQ-FUNC-011` | `SYS-F-10` | `UC-11` (`include` `UC-05`) | `DV-02`, `DV-06`, `DV-07`, `DV-08`, `DV-10` | `ADR-0001`, `ADR-0006` |
-| `REQ-INT-003`, `REQ-FUNC-009`, `SRS 3.5.6` | `SYS-F-11`, `SYS-NF-06` | `UC-07` | `DV-01`, `DV-02`, `DV-07` | `ADR-0004`, `ADR-0006` |
-| `REQ-FUNC-010`, `REQ-OBS-001`, `REQ-PERF-003`, `REQ-COMP-002`, `REQ-COMP-003` | `SYS-F-12`, `SYS-NF-05`, `SYS-NF-06`, `SYS-NF-07` | `UC-04`, `UC-10` | `DV-02`, `DV-06`, `DV-07` | `ADR-0004`, `ADR-0006` |
-| `BG-1`, `BG-3`, `REQ-FUNC-015` *(добавлено в SRS v0.2)* | `SYS-F-13` | `UC-03`, `UC-07`, `UC-10` | `DV-01`, `DV-02`, `DV-03`, `DV-07`, `DV-08`, `DV-10` | `ADR-0005`, `ADR-0006` |
+| `REQ-FUNC-008` | `SYS-F-09` | `UC-05` | `DV-02`, `DV-04`, `DV-07`, `DV-11`, `DV-12` | `ADR-0002`, `ADR-0006`, `ADR-0007` |
+| `REQ-FUNC-011` | `SYS-F-10` | `UC-11` (`include` `UC-05`) | `DV-02`, `DV-06`, `DV-07`–`DV-12` | `ADR-0001`, `ADR-0006`, `ADR-0007` |
+| `REQ-INT-003`, `REQ-FUNC-009`, `SRS 3.5.6` | `SYS-F-11`, `SYS-NF-06` | `UC-07` | `DV-01`, `DV-02`, `DV-07`, `DV-11`–`DV-13` | `ADR-0004`, `ADR-0006`, `ADR-0007` |
+| `REQ-FUNC-010`, `REQ-OBS-001`, `REQ-PERF-003`, `REQ-COMP-002`, `REQ-COMP-003` | `SYS-F-12`, `SYS-NF-05`, `SYS-NF-06`, `SYS-NF-07` | `UC-04`, `UC-10` | `DV-02`, `DV-06`, `DV-07`, `DV-11`–`DV-13` | `ADR-0004`, `ADR-0006`, `ADR-0007` |
+| `BG-1`, `BG-3`, `REQ-FUNC-015` *(добавлено в SRS v0.2)* | `SYS-F-13` | `UC-03`, `UC-07`, `UC-10` | `DV-01`, `DV-02`, `DV-03`, `DV-07`, `DV-08`, `DV-10`–`DV-13` | `ADR-0005`, `ADR-0006`, `ADR-0007` |
 
-### Связанные файлы планирования, переписки и модели поведения
+### Связанные файлы планирования, переписки и моделей UML
 
 - Планы по итерациям `v1`–`v3` и диаграммы Ганта: [plan.md](plan.md) (`images/plan-v1.png`, `images/plan-v2.png`, `images/plan-v3.png`).
 - Полная переписка с Заказчиком (Раунд 1 и Раунд 2): [correspondence.md](correspondence.md).
-- Журнал хода реализации основного функционала (Итерация 1): [progress.md](progress.md).
-- Каталог поведенческой модели UML 2.5.1: [glossary.md](../../uml/FootballCalendar/glossary.md), [supplementary-specification.md](../../uml/FootballCalendar/supplementary-specification.md), [use-cases.md](../../uml/FootballCalendar/use-cases.md).
+- Журнал хода реализации основного функционала (Итерации 1–2): [progress.md](progress.md).
+- Каталог моделей UML 2.5.1 (поведенческие и статические): [glossary.md](../../uml/FootballCalendar/glossary.md), [supplementary-specification.md](../../uml/FootballCalendar/supplementary-specification.md), [use-cases.md](../../uml/FootballCalendar/use-cases.md).
